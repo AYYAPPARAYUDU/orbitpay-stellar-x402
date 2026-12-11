@@ -49,8 +49,13 @@ OrbitPay pairs **Stellar's ~5-second finality and 100-stroop (`0.00001 XLM`) bas
 
 ---
 
-## 6. Submission Checklist (Opens Dec 14, 2026)
+## 6. Published Links & Submission Checklist (Opens Dec 14, 2026)
 
-- [ ] Deploy static folder to Vercel (`vercel --prod`)
-- [ ] Record 90-second Testnet demo video following script above
-- [ ] Submit GitHub repo + live Vercel URL + demo video to DoraHacks between Dec 14 and Dec 30, 2026
+- **Live Vercel URL:** https://orbitpay-stellar-x402.vercel.app
+- **Public GitHub Repo:** https://github.com/AYYAPPARAYUDU/orbitpay-stellar-x402
+- **Demo Video Recording:** Generated at conversation artifacts `videos/orbitpay-stellar-demo.webm`
+
+- [x] Deploy static folder to Vercel (`https://orbitpay-stellar-x402.vercel.app`)
+- [x] Push public GitHub repo (`https://github.com/AYYAPPARAYUDU/orbitpay-stellar-x402`)
+- [x] Verify all 7/7 tests (`node --test tests/stellar-orbit.test.mjs`) and real Testnet onchain tx (`2a32dc312746b05457310d714271b2d2b343427f4e589c39f738c6d793f37353`)
+- [ ] Upload `90s` demo video & submit GitHub repo + live Vercel URL to DoraHacks between **Dec 14 and Dec 30, 2026**
