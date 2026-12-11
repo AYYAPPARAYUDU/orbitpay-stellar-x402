@@ -53,9 +53,10 @@ OrbitPay pairs **Stellar's ~5-second finality and 100-stroop (`0.00001 XLM`) bas
 
 - **Live Vercel URL:** https://orbitpay-stellar-x402.vercel.app
 - **Public GitHub Repo:** https://github.com/AYYAPPARAYUDU/orbitpay-stellar-x402
-- **Demo Video Recording:** Generated at conversation artifacts `videos/orbitpay-stellar-demo.webm`
+- **Published YouTube Demo:** https://youtu.be/ernlqIXoiTY
 
 - [x] Deploy static folder to Vercel (`https://orbitpay-stellar-x402.vercel.app`)
 - [x] Push public GitHub repo (`https://github.com/AYYAPPARAYUDU/orbitpay-stellar-x402`)
+- [x] Upload demo video (`orbitpay-stellar-demo.webm`) cleanly to YouTube (`https://youtu.be/ernlqIXoiTY`)
 - [x] Verify all 7/7 tests (`node --test tests/stellar-orbit.test.mjs`) and real Testnet onchain tx (`2a32dc312746b05457310d714271b2d2b343427f4e589c39f738c6d793f37353`)
-- [ ] Upload `90s` demo video & submit GitHub repo + live Vercel URL to DoraHacks between **Dec 14 and Dec 30, 2026**
+- [ ] Submit GitHub repo + live Vercel URL + YouTube demo (`https://youtu.be/ernlqIXoiTY`) to DoraHacks between **Dec 14 and Dec 30, 2026**
