@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OrbitPay — Stellar Testnet x402 AI Escrow &amp; Budget Studio</title>
+  <meta
+    name="description"
+    content="Non-custodial Stellar Testnet x402 AI agent payment verifier, Friendbot faucet lab, Horizon ledger inspector, and guarded XDR builder."
+  />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2338bdf8'/%3E%3Cstop offset='100%25' stop-color='%23818cf8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%230b1120'/%3E%3Cellipse cx='32' cy='32' rx='22' ry='10' transform='rotate(-25 32 32)' fill='none' stroke='url(%23g)' stroke-width='3.5'/%3E%3Ccircle cx='32' cy='32' r='7' fill='%2338bdf8'/%3E%3Ccircle cx='49' cy='22' r='3.5' fill='%23facc15'/%3E%3C/svg%3E"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="34" height="34">
+            <rect width="40" height="40" rx="10" fill="currentColor" opacity="0.12" />
+            <ellipse cx="20" cy="20" rx="14" ry="6.5" transform="rotate(-24 20 20)" fill="none" stroke="currentColor" stroke-width="2.2" />
+            <circle cx="20" cy="20" r="4.2" fill="currentColor" />
+            <circle cx="31" cy="14" r="2.3" fill="#facc15" />
+          </svg>
+        </div>
+        <div>
+          <h1>OrbitPay Studio</h1>
+          <p class="subtitle">Stellar Testnet x402 AI Escrow &amp; Streaming Budget Verifier</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <span class="pill pill-testnet" title="Uses public Stellar Testnet Horizon &amp; Friendbot">
+          <span class="dot"></span> Stellar Testnet
+        </span>
+        <button id="btn-freighter" class="btn btn-secondary" type="button">
+          Connect Freighter
+        </button>
+        <button id="btn-theme" class="btn btn-ghost" type="button" aria-label="Toggle color theme">
+          Light Mode
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-grid">
+    <section class="notice-banner" aria-label="Non-custodial Testnet notice">
+      <strong>Zero-Custody Testnet Mode:</strong> All Ed25519 keys stay strictly in browser memory. Zero server storage, zero paid API keys, and ₹0 cost via
+      <code>horizon-testnet.stellar.org</code> &amp; <code>friendbot.stellar.org</code>.
+      <span id="freighter-status" class="freighter-pill">Freighter: Checking...</span>
+    </section>
+
+    <!-- SECTION 1: KEYPAIR & FRIENDBOT LAB -->
+    <section class="card" aria-labelledby="lab-heading">
+      <div class="card-header">
+        <div>
+          <h2 id="lab-heading">1. Testnet Keypair, Freighter &amp; Friendbot Faucet Lab</h2>
+          <p class="muted">Generate an ephemeral browser Ed25519 Testnet keypair or inspect any Stellar <code>G...</code> public address.</p>
+        </div>
+        <div class="btn-row">
+          <button id="btn-gen-keypair" class="btn btn-primary" type="button">
+            Generate Ephemeral Testnet Keypair
+          </button>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="panel">
+          <label class="field-label" for="input-public-key">
+            Active Stellar Testnet Public Key (<code>G...</code>)
+            <span id="pubkey-validity" class="badge badge-neutral">Waiting</span>
+          </label>
+          <div class="input-group">
+            <input
+              id="input-public-key"
+              type="text"
+              spellcheck="false"
+              autocomplete="off"
+              placeholder="Paste any Stellar G... public key or generate one above"
+            />
+            <button id="btn-copy-pub" class="btn btn-ghost" type="button" title="Copy public key">Copy</button>
+          </div>
+
+          <div id="ephemeral-secret-box" class="secret-box hidden">
+            <div class="secret-row">
+              <span class="field-label">Ephemeral Testnet Secret Seed (<code>S...</code> — Testnet Demo Only)</span>
+              <div class="btn-row">
+                <button id="btn-toggle-secret" class="btn btn-xs btn-ghost" type="button">Reveal</button>
+                <button id="btn-copy-secret" class="btn btn-xs btn-ghost" type="button">Copy</button>
+              </div>
+            </div>
+            <code id="secret-seed-display" class="secret-code">••••••••••••••••••••••••••••••••••••••••••••••••••••••••</code>
+            <p class="tiny-note">Generated via WebCrypto Ed25519 in browser memory. Never persisted; never use on Public Mainnet.</p>
+          </div>
+
+          <div class="btn-row action-bar">
+            <button id="btn-fund-friendbot" class="btn btn-accent" type="button">
+              Fund 10,000 Testnet XLM via Friendbot
+            </button>
+            <button id="btn-fetch-horizon" class="btn btn-secondary" type="button">
+              Fetch Horizon Balances &amp; Txs
+            </button>
+          </div>
+
+          <div id="faucet-feedback" class="status-box hidden" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header-inline">
+            <h3>Live Horizon Account Snapshot</h3>
+            <a id="link-account-explorer" class="text-link hidden" target="_blank" rel="noopener noreferrer">
+              View on Stellar Expert ↗
+            </a>
+          </div>
+          <div class="metrics-row">
+            <div class="metric-tile">
+              <span class="metric-label">XLM Balance</span>
+              <strong id="metric-xlm-balance" class="metric-value">—</strong>
+            </div>
+            <div class="metric-tile">
+              <span class="metric-label">Sequence #</span>
+              <strong id="metric-sequence" class="metric-value">—</strong>
+            </div>
+            <div class="metric-tile">
+              <span class="metric-label">Ledger</span>
+              <strong id="metric-ledger" class="metric-value">—</strong>
+            </div>
+          </div>
+
+          <div id="balances-list" class="balances-chips">
+            <span class="muted small">Inspect or fund an account to view live balances.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="tx-section">
+        <div class="panel-header-inline">
+          <h3>Recent Onchain Stellar Testnet Transactions</h3>
+          <span id="tx-count-badge" class="badge badge-neutral">0 records</span>
+        </div>
+        <div class="table-wrap">
+          <table class="tx-table">
+            <thead>
+              <tr>
+                <th>Tx Hash</th>
+                <th>Ledger</th>
+                <th>Fee Charged</th>
+                <th>Ops</th>
+                <th>Memo</th>
+                <th>Status</th>
+                <th>Timestamp</th>
+              </tr>
+            </thead>
+            <tbody id="tx-table-body">
+              <tr>
+                <td colspan="7" class="muted center">No transactions loaded yet. Fund or inspect a Testnet account above.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: X402 SIMULATOR, POLICY GUARDRAILS, SVG GRAPH & GUARDED XDR -->
+    <section class="card" aria-labelledby="x402-heading">
+      <div class="card-header">
+        <div>
+          <h2 id="x402-heading">2. x402 Agent Micro-Payment Simulator &amp; Guarded XDR Studio</h2>
+          <p class="muted">
+            Verify machine-payable <code>x402</code> quotes against deterministic spending caps before signing Stellar XDR transactions.
+          </p>
+        </div>
+        <div class="preset-bar" role="group" aria-label="Demo quote presets">
+          <button class="btn btn-xs btn-secondary preset-btn" data-preset="inference" type="button">Preset: AI Call (1.25 XLM)</button>
+          <button class="btn btn-xs btn-secondary preset-btn" data-preset="kyc" type="button">Preset: Compliance (2.5 XLM)</button>
+          <button class="btn btn-xs btn-danger-soft preset-btn" data-preset="overcap" type="button">Test Block: Over Cap (50 XLM)</button>
+          <button class="btn btn-xs btn-danger-soft preset-btn" data-preset="unlisted" type="button">Test Block: Unlisted Peer</button>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE SVG LEDGER GRAPH -->
+      <div class="svg-graph-card">
+        <div class="panel-header-inline">
+          <h3>Interactive Stellar x402 Payment Flow Graph</h3>
+          <span id="graph-verdict-pill" class="badge badge-neutral">Evaluating...</span>
+        </div>
+        <svg
+          id="ledger-svg"
+          viewBox="0 0 920 210"
+          role="img"
+          aria-label="Interactive SVG graph showing Agent Payer, x402 Policy Guardrail, Stellar Horizon Fee Layer, and Recipient Peer"
+        >
+          <defs>
+            <marker id="arrow-ok" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399" />
+            </marker>
+            <marker id="arrow-deny" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#f87171" />
+            </marker>
+          </defs>
+
+          <!-- Connectors -->
+          <path id="edge-1" class="svg-edge" d="M 205 105 L 265 105" />
+          <path id="edge-2" class="svg-edge" d="M 455 105 L 515 105" />
+          <path id="edge-3" class="svg-edge" d="M 705 105 L 755 105" />
+
+          <!-- Node 1: Agent Wallet -->
+          <g class="svg-node" data-node="payer" tabindex="0">
+            <rect x="15" y="45" width="190" height="120" rx="14" />
+            <text x="110" y="75" class="node-kicker">SOURCE ACCOUNT</text>
+            <text x="110" y="100" class="node-title">Agent Payer</text>
+            <text id="svg-payer-addr" x="110" y="125" class="node-sub">Not set</text>
+            <text id="svg-payer-bal" x="110" y="146" class="node-meta">Balance: —</text>
+          </g>
+
+          <!-- Node 2: x402 Guardrail -->
+          <g class="svg-node" data-node="guard" tabindex="0">
+            <rect id="svg-guard-rect" x="265" y="45" width="190" height="120" rx="14" />
+            <text x="360" y="75" class="node-kicker">X402 VERIFIER</text>
+            <text x="360" y="100" class="node-title">Policy Guardrail</text>
+            <text id="svg-guard-status" x="360" y="125" class="node-sub">ALLOW / DENY</text>
+            <text id="svg-guard-score" x="360" y="146" class="node-meta">0/9 checks</text>
+          </g>
+
+          <!-- Node 3: Stellar Horizon -->
+          <g class="svg-node" data-node="horizon" tabindex="0">
+            <rect x="515" y="45" width="190" height="120" rx="14" />
+            <text x="610" y="75" class="node-kicker">STELLAR TESTNET</text>
+            <text x="610" y="100" class="node-title">Horizon XDR</text>
+            <text id="svg-fee-label" x="610" y="125" class="node-sub">100 stroops fee</text>
+            <text x="610" y="146" class="node-meta">0.00001 XLM (~5s finality)</text>
+          </g>
+
+          <!-- Node 4: Recipient -->
+          <g class="svg-node" data-node="recipient" tabindex="0">
+            <rect x="755" y="45" width="150" height="120" rx="14" />
+            <text x="830" y="75" class="node-kicker">SERVICE PEER</text>
+            <text x="830" y="100" class="node-title">Recipient</text>
+            <text id="svg-dest-addr" x="830" y="125" class="node-sub">Not set</text>
+            <text id="svg-quote-amt" x="830" y="146" class="node-meta">0 XLM</text>
+          </g>
+        </svg>
+        <div id="svg-node-inspector" class="node-inspector">
+          Click any node in the Stellar Ledger Graph above to inspect its policy or XDR metadata.
+        </div>
+      </div>
+
+      <div class="two-col">
+        <!-- Left: Policy & Quote Inputs -->
+        <div class="panel">
+          <h3>Agent Spending Policy &amp; x402 Quote Parameters</h3>
+
+          <div class="form-grid">
+            <div>
+              <label class="field-label" for="policy-per-call">Per-Call Cap (XLM)</label>
+              <input id="policy-per-call" type="number" step="0.1" min="0.0000001" value="5" />
+            </div>
+            <div>
+              <label class="field-label" for="policy-daily-cap">Daily Streaming Cap (XLM)</label>
+              <input id="policy-daily-cap" type="number" step="0.5" min="0.0000001" value="25" />
+            </div>
+            <div>
+              <label class="field-label" for="policy-spent-today">Spent Today (XLM)</label>
+              <input id="policy-spent-today" type="number" step="0.5" min="0" value="2.5" />
+            </div>
+            <div>
+              <label class="field-label" for="policy-max-fee">Max Fee Ceiling (stroops)</label>
+              <input id="policy-max-fee" type="number" step="100" min="100" value="1000" />
+            </div>
+          </div>
+
+          <div class="budget-meter-wrap">
+            <div class="panel-header-inline">
+              <span class="small muted">Daily Streaming Budget Utilization</span>
+              <span id="budget-meter-label" class="small">2.5 / 25 XLM</span>
+            </div>
+            <div class="budget-track">
+              <div id="budget-fill" class="budget-fill" style="width: 10%"></div>
+            </div>
+          </div>
+
+          <div class="field-block">
+            <div class="panel-header-inline">
+              <label class="field-label" for="quote-payto">Service Recipient (<code>payTo</code> G...)</label>
+              <button id="btn-gen-peer" class="btn btn-xs btn-secondary" type="button">
+                + Generate &amp; Fund Service Peer
+              </button>
+            </div>
+            <input id="quote-payto" type="text" spellcheck="false" placeholder="G... destination public key" />
+            <p id="peer-status-note" class="tiny-note">Tip: Generate &amp; fund a Service Peer so real Testnet Payment transactions succeed on Horizon.</p>
+          </div>
+
+          <div class="form-grid">
+            <div>
+              <label class="field-label" for="quote-amount">Quote Amount (XLM)</label>
+              <input id="quote-amount" type="number" step="0.01" min="0.0000001" value="1.25" />
+            </div>
+            <div>
+              <label class="field-label" for="quote-fee">Tx Base Fee (stroops)</label>
+              <input id="quote-fee" type="number" step="100" min="100" value="100" />
+            </div>
+            <div>
+              <label class="field-label" for="quote-asset">Asset Code</label>
+              <input id="quote-asset" type="text" maxlength="12" value="XLM" />
+            </div>
+            <div>
+              <label class="field-label" for="quote-ttl">Quote TTL (sec)</label>
+              <input id="quote-ttl" type="number" min="1" value="300" />
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div>
+              <label class="field-label" for="quote-resource">x402 Resource Endpoint</label>
+              <input id="quote-resource" type="text" value="/api/v1/ai-inference" />
+            </div>
+            <div>
+              <label class="field-label" for="quote-memo">
+                Stellar Memo (<span id="memo-byte-count">15</span>/28 bytes)
+              </label>
+              <input id="quote-memo" type="text" value="x402:orbit-call" />
+            </div>
+          </div>
+
+          <div class="field-block">
+            <label class="field-label" for="policy-allowlist">Allowlisted Recipient Addresses (1 per line)</label>
+            <textarea id="policy-allowlist" rows="2" spellcheck="false" placeholder="Paste allowed G... addresses"></textarea>
+          </div>
+
+          <div class="checkbox-row">
+            <label><input id="policy-require-allowlist" type="checkbox" checked /> Enforce Allowlist</label>
+            <label><input id="policy-block-selfpay" type="checkbox" checked /> Block Self-Pay</label>
+          </div>
+        </div>
+
+        <!-- Right: Verifier Checklist + Quote JSON + Guarded XDR -->
+        <div class="panel">
+          <div class="panel-header-inline">
+            <h3>Policy Guardrail Verifier</h3>
+            <span id="policy-decision-badge" class="badge badge-neutral">PENDING</span>
+          </div>
+          <p id="policy-summary-text" class="small muted"></p>
+
+          <ul id="policy-checks-list" class="checks-list"></ul>
+
+          <div class="code-panel">
+            <div class="panel-header-inline">
+              <h4>Canonical x402 Machine-Payable Quote (JSON)</h4>
+              <button id="btn-copy-quote" class="btn btn-xs btn-ghost" type="button">Copy JSON</button>
+            </div>
+            <pre id="x402-quote-json" class="code-block"></pre>
+          </div>
+
+          <div class="xdr-actions">
+            <div class="btn-row">
+              <button id="btn-build-xdr" class="btn btn-primary" type="button">
+                Build &amp; Sign Guarded XDR
+              </button>
+              <button id="btn-submit-xdr" class="btn btn-accent" type="button" disabled>
+                Submit Real Tx to Testnet Horizon
+              </button>
+            </div>
+            <div id="xdr-output-box" class="code-panel hidden">
+              <div class="panel-header-inline">
+                <h4>Guarded Stellar TransactionEnvelope XDR</h4>
+                <button id="btn-copy-xdr" class="btn btn-xs btn-ghost" type="button">Copy XDR</button>
+              </div>
+              <div class="xdr-meta">
+                <div><strong>Tx Hash:</strong> <code id="xdr-tx-hash">—</code></div>
+                <div><strong>Fee:</strong> <span id="xdr-fee-info">100 stroops (0.00001 XLM)</span></div>
+              </div>
+              <pre id="xdr-base64-output" class="code-block"></pre>
+            </div>
+            <div id="submit-feedback" class="status-box hidden" role="status" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container footer">
+    <span>OrbitPay Studio — Built for <strong>DoraHacks Stellar Hacks: Full Orbit</strong> (Dec 14–30, 2026)</span>
+    <span>Non-custodial Stellar Testnet Horizon &amp; Friendbot • Base Fee: 100 stroops (0.00001 XLM)</span>
+  </footer>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
